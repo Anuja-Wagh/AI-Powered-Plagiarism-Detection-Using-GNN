@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN for i in 1 2 3 4 5; do \
+      pip install --no-cache-dir --default-timeout=120 --retries 10 \
+        torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu && break \
+      || { echo "retry $i"; sleep 5; }; \
+    done \
+ && pip install --no-cache-dir --default-timeout=120 torch_geometric==2.6.1
+COPY microservice/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY microservice/ .
+ENV HF_HOME=/models/hf STANZA_RESOURCES_DIR=/models/stanza NLTK_DATA=/models/nltk \
+    CORPUS_DIR=/data/corpus GNN_WEIGHTS=/models/clgnn.pt
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001"]
