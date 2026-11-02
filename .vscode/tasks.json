@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Database (Docker)", "type": "shell", "command": "docker compose up db", "options": { "cwd": "${workspaceFolder}/docker" }, "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^$" }, "background": { "activeOnStart": true, "beginsPattern": ".", "endsPattern": "ready for connections" } } },
+    { "label": "Frontend (npm start)", "type": "shell", "command": "npm start", "options": { "cwd": "${workspaceFolder}/frontend" }, "isBackground": true,
+      "problemMatcher": [] },
+    { "label": "Full stack (docker compose)", "type": "shell", "command": "docker compose up --build", "options": { "cwd": "${workspaceFolder}/docker" }, "problemMatcher": [] }
+  ]
+}

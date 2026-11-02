@@ -12,9 +12,13 @@ node_modules/
 # Environment files
 .env
 .env.*
+!.env.example
 
-# VS Code
-.vscode/
+# VS Code (shared configs are tracked; ignore the rest)
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 
 # Logs
 *.log
