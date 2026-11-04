@@ -10,5 +10,5 @@ COPY microservice/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY microservice/ .
 ENV HF_HOME=/models/hf STANZA_RESOURCES_DIR=/models/stanza NLTK_DATA=/models/nltk \
-    CORPUS_DIR=/data/corpus GNN_WEIGHTS=/models/clgnn.pt
+    CORPUS_DIR=/data/corpus INDEX_DIR=/models/index GNN_WEIGHTS=/models/clgnn.pt
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001"]

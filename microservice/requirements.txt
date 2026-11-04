@@ -6,3 +6,7 @@ stanza==1.9.2
 nltk==3.9.1
 langdetect==1.0.9
 numpy<2
+faiss-cpu==1.8.0.post1
+requests==2.32.3
+# optional, only for: prepare_datasets wikipedia --hf ...
+# datasets==2.21.0

@@ -105,6 +105,7 @@ async def upload_document(file: UploadFile = File(...), user_id: int = Depends(c
 
 class CheckReq(BaseModel):
     document_id: int
+    use_external: bool = False      # opt-in: query CrossRef / Semantic Scholar / arXiv
 
 
 @app.post("/checkPlagiarism")
@@ -116,7 +117,7 @@ def check_plagiarism(req: CheckReq, user_id: int = Depends(current_user)):
             raise HTTPException(404, "Document not found")
         refs = c.execute(text("SELECT filename, language, content FROM documents WHERE id<>:i AND user_id=:u "
                               "ORDER BY id DESC LIMIT 50"), {"i": req.document_id, "u": user_id}).mappings().all()
-    payload = {"text": doc["content"],
+    payload = {"text": doc["content"], "use_external": req.use_external,
                "references": [{"source": r["filename"], "text": r["content"], "lang": r["language"]} for r in refs]}
     try:
         res = httpx.post(f"{GNN_URL}/analyze", json=payload, timeout=900)

@@ -19,6 +19,13 @@ services:
 
   gnn:
     build: { context: .., dockerfile: docker/Dockerfile.microservice }
+    environment:
+      AUTO_INDEX: "1"                      # index new files in data/corpus at startup (use build_index for big corpora)
+      FAISS_INDEX_TYPE: ${FAISS_INDEX_TYPE:-hnsw}
+      EXTERNAL_RETRIEVAL: ${EXTERNAL_RETRIEVAL:-0}   # 1 = allow opt-in CrossRef / Semantic Scholar / arXiv lookups
+      CROSSREF_MAILTO: ${CROSSREF_MAILTO:-}
+      S2_API_KEY: ${S2_API_KEY:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
     volumes:
       - models:/models
       - ../data/corpus:/data/corpus:ro

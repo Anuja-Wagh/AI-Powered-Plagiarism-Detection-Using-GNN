@@ -46,3 +46,6 @@ uploads/
 # Secrets
 *.pem
 *.key
+
+data/index/
+data/corpus/*/
